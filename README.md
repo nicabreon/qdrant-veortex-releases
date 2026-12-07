@@ -159,11 +159,27 @@ Same cluster, binary (`d2223c8a4` vs Native 1.20.0 `5081acd0`), dataset (3M × 5
 | Quantization | Status | Oversampling | Query Bytes | Accuracy Contract | B=1 Report | B > 1 Batch Report |
 |---|---|---:|---:|---|---|---|
 | **TQ4** (`turbo.bits4`) | `COMPLETED` (`30` acc) | `4.0` | `1` | 100% exact FP32 Top-10 | [135/135 cells](benchmarks/tq4-query-gallery-20261116.md) ([JSON](benchmarks/tq4-query-gallery-20261116.json) / [CSV](benchmarks/tq4-query-gallery-20261116.csv)) | [210/210 cells](benchmarks/tq4-query-gallery-batch-20261116.md) ([JSON](benchmarks/tq4-query-gallery-batch-20261116.json) / [CSV](benchmarks/tq4-query-gallery-batch-20261116.csv)) |
-| **TQ2** (`turbo.bits2`) | `RUNNING` (`0` acc) | `176.7` | `1` | 100% exact FP32 Top-10 | [0/135 cells](benchmarks/tq2-query-gallery-20261116.md) ([JSON](benchmarks/tq2-query-gallery-20261116.json) / [CSV](benchmarks/tq2-query-gallery-20261116.csv)) | [0/210 cells](benchmarks/tq2-query-gallery-batch-20261116.md) ([JSON](benchmarks/tq2-query-gallery-batch-20261116.json) / [CSV](benchmarks/tq2-query-gallery-batch-20261116.csv)) |
+| **TQ2** (`turbo.bits2`) | `PROBE_COMPLETED` (accuracy probe only; matrix superseded by the v1.20.2 run below) | `176.7` | `1` | 100% exact FP32 Top-10 | [0/135 cells](benchmarks/tq2-query-gallery-20261116.md) ([JSON](benchmarks/tq2-query-gallery-20261116.json) / [CSV](benchmarks/tq2-query-gallery-20261116.csv)) | [0/210 cells](benchmarks/tq2-query-gallery-batch-20261116.md) ([JSON](benchmarks/tq2-query-gallery-batch-20261116.json) / [CSV](benchmarks/tq2-query-gallery-batch-20261116.csv)) |
 
 <!-- END_TQ_CAMPAIGNS -->
 
 ---
+
+<!-- BEGIN_TQ_V1202_CAMPAIGNS -->
+
+## TurboQuant Head-to-Head on Qdrant 1.20.2 Base (`TQ4` & `TQ2`, 4 December 2026)
+
+Same 345-cell matrix, cluster, dataset (3M × 512D Cosine, `hnsw_m=0`), 5 payload/filter categories, and 3 shared guest vCPUs/node (`NanoCpus=3e9`, zero pinning) as the 16 November TQ campaign, re-measured on the v1.20.2 binaries: Veortex `3668acaac` (ELF `ea950d9e`) vs official Native `qdrant/qdrant:v1.20.2` (ELF `396528f3`).
+
+- **TQ4:** complete. Versus the 16 November build (`afbe2437`), `veortex_query` explicit-batch throughput on the 90% active filter is roughly half (`active_only` peak `924.8` vs `1,849.7` q/s; `active_only_no_payload` `1,110.4` vs `2,049.4` q/s), with CPU staying near one core per node up to `B16/C4`; the cause is under investigation. Native 1.20.2 is markedly faster on the selective `~9%` filter (B1 peak `334.6` vs `132.2` req/s).
+- **TQ2:** stopped after `53/135` B1 cells. The B1 cell `veortex_query` / no filter / `C384` received `167,717` HTTP 429 admission rejections (`0` correctness, transport or protocol errors); B1 cells have no capacity-429 classification yet, so the run halted there. Gallery arm and the B > 1 matrix were not reached. The 16 November TQ2 campaign only completed its accuracy probe, so this is the first measured TQ2 matrix.
+
+| Quantization | Status | Oversampling | Query Bytes | Accuracy Contract | B=1 Report | B > 1 Batch Report |
+|---|---|---:|---:|---|---|---|
+| **TQ4** (`turbo.bits4`) | `COMPLETED` (`30` acc) | `4.0` | `1` | 100% exact FP32 Top-10 | [135/135 cells](benchmarks/tq4-query-gallery-v1202-20261204.md) ([JSON](benchmarks/tq4-query-gallery-v1202-20261204.json) / [CSV](benchmarks/tq4-query-gallery-v1202-20261204.csv)) | [210/210 cells](benchmarks/tq4-query-gallery-batch-v1202-20261204.md) ([JSON](benchmarks/tq4-query-gallery-batch-v1202-20261204.json) / [CSV](benchmarks/tq4-query-gallery-batch-v1202-20261204.csv)) |
+| **TQ2** (`turbo.bits2`) | `FAILED` (`10` acc) | `176.7` | `1` | 100% exact FP32 Top-10 | [52/135 cells](benchmarks/tq2-query-gallery-v1202-20261204.md) ([JSON](benchmarks/tq2-query-gallery-v1202-20261204.json) / [CSV](benchmarks/tq2-query-gallery-v1202-20261204.csv)) | [0/210 cells](benchmarks/tq2-query-gallery-batch-v1202-20261204.md) ([JSON](benchmarks/tq2-query-gallery-batch-v1202-20261204.json) / [CSV](benchmarks/tq2-query-gallery-batch-v1202-20261204.csv)) |
+
+<!-- END_TQ_V1202_CAMPAIGNS -->
 
 ## Qdrant 1.20.2 Base Integration H2H Verification (`COMPLETED`: `75/75` Representative Cells)
 
