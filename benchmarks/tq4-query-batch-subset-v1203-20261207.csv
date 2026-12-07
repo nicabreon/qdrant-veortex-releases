@@ -1,0 +1,10 @@
+arm,category,batch_size,concurrency,successful_http_rps,query_qps,p50_ms,p95_ms,p99_ms,failed_requests,http_429_count,exact_query_truth_matches,measurement_accepted,v1202_query_qps,v1202_p99_ms,delta_vs_v1202_pct
+veortex_query,unfiltered_no_payload,16,4,44.3317,709.3071,88.7546,97.9884,106.8934,0,0,21312,True,644.3607,120.7038,10.08
+veortex_query,unfiltered_no_payload,64,6,28.4846,1823.012,189.9008,348.4157,496.6122,0,0,54912,True,1317.6308,550.932,38.36
+veortex_query,unfiltered_no_payload,128,6,17.1279,2192.3694,344.2458,428.0172,492.4947,0,0,66432,True,2045.4279,521.4831,7.18
+veortex_query,active_only_no_payload,16,4,37.6761,602.8181,105.3978,114.6752,119.1232,0,0,18112,True,318.8523,209.9119,89.06
+veortex_query,active_only_no_payload,64,6,29.4292,1883.4717,195.2686,277.6295,341.1808,0,0,56768,True,915.4036,685.0161,105.75
+veortex_query,active_only_no_payload,128,6,15.6187,1999.1995,379.2117,485.9291,529.509,0,0,60544,True,1110.4035,988.6794,80.04
+veortex_query,active_only,16,4,35.7793,572.4682,111.0543,120.9649,137.073,0,0,17216,True,318.9118,235.3219,79.51
+veortex_query,active_only,64,6,26.2917,1682.6678,222.5397,302.6516,340.1291,0,0,50688,True,860.8818,708.3402,95.46
+veortex_query,active_only,128,6,13.8909,1778.0372,425.5937,536.7726,584.5035,0,0,53888,True,924.7761,1206.4357,92.27

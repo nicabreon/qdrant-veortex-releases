@@ -181,6 +181,19 @@ Same 345-cell matrix, cluster, dataset (3M × 512D Cosine, `hnsw_m=0`), 5 payloa
 
 <!-- END_TQ_V1202_CAMPAIGNS -->
 
+<!-- BEGIN_V1203 -->
+
+---
+
+## Qdrant 1.20.3 Base Integration (`COMPLETED`: SQ8 `75/75` + TQ4 Batch Subset `9/9`, 7 December 2026)
+
+Upstream Qdrant **`v1.20.3`** (`0e7061a7ad2e0660ca7507ad154eb2e95e6f51c6`) was merged beneath Veortex (merge `4c28b319d`, branch `feat/veortex-v1.20.3` @ `f09c4bebe`, ELF `12173d1b46677c3b0acd9b9662a96f50485f7c07e3614df1201f3f371b8fc0c7`), and this is now the `main` development base. Same cluster, dataset, fairness contract and 75-cell representative subset as the v1.20.2 verification; Native reference is official `qdrant/qdrant:v1.20.3` (`bd63a546`).
+
+- **SQ8 H2H:** `45/45` B1 + `30/30` Batch accepted, `15/15 × 1,024` exact FP32 Top-10 + payload oracle, `0` HTTP 429. Veortex keeps **39.4×** B1 `C512` (`2,107.34` vs `53.47` req/s, unfiltered) and **10.6×** `B128/C6` (`2,754.21` vs `259.29` q/s); selective `~9%` filter peak `4,951.27` q/s at `B128/C6` (**3.42×** native). High-concurrency cells are flat to faster than v1.20.2; `veortex_query` at `C1` remains below native on filtered paths, as on v1.20.2. Tables: [benchmarks/veortex-v1.20.3-h2h-20261207.md](benchmarks/veortex-v1.20.3-h2h-20261207.md) ([JSON](benchmarks/veortex-v1.20.3-h2h-20261207.json) | [CSV](benchmarks/veortex-v1.20.3-h2h-20261207.csv)).
+- **TQ4 `active_only` re-check:** the v1.20.2 `veortex_query` batch regression on the 90% active filter is gone on v1.20.3: `+80%` to `+106%` q/s vs v1.20.2 across `B16/C4`, `B64/C6`, `B128/C6` (`active_only` peak `1,778.04` q/s, `active_only_no_payload` peak `1,999.20` q/s), with p99 roughly halved; `unfiltered_no_payload` `+10%` to `+38%`. The receipt was not finalised because of a harness cell-count assertion (now fixed); all 9 cells were measured and accepted. Table: [benchmarks/tq4-query-batch-subset-v1203-20261207.md](benchmarks/tq4-query-batch-subset-v1203-20261207.md) ([JSON](benchmarks/tq4-query-batch-subset-v1203-20261207.json) | [CSV](benchmarks/tq4-query-batch-subset-v1203-20261207.csv)).
+
+<!-- END_V1203 -->
+
 ## Qdrant 1.20.2 Base Integration H2H Verification (`COMPLETED`: `75/75` Representative Cells)
 
 Upstream Qdrant **`v1.20.2`** (`23065a0bf6857c3e5da45f6c8939cc746cc0580e`) was integrated underneath Veortex on branch `feat/veortex-v1.20.2` (`3668acaac8ac48df22094ec3701e8d906041c202`, ELF `ea950d9ebed60c867eb621c733d1a8f2cfe33d9103a550cc802f753e3e07a2cc`) and evaluated head-to-head against official `qdrant/qdrant:v1.20.2` (`396528f39af0f57702917480cfd483cb8c3b3f97b62e146c381ffc82b4134802`) across a 75-cell representative subset (all 3 arms × 5 categories × `C1, C16, C512` B1 + `B8/C6, B128/C6` Batch; `15/15 × 1,024` exact FP32 Top-10 + payload oracle passed, `0` failed, `0` HTTP 429). Full tables & deltas vs `v1.20.0`: [benchmarks/veortex-v1.20.2-h2h-20261117.md](benchmarks/veortex-v1.20.2-h2h-20261117.md) ([JSON](benchmarks/veortex-v1.20.2-h2h-20261117.json) | [CSV](benchmarks/veortex-v1.20.2-h2h-20261117.csv)).
